@@ -6,7 +6,7 @@ Personal customizations and configurations for AI tools.
 
 - `instructions.md` — System instructions for AI CLIs (Gemini, etc.)
 - `coding-standards-template.md` — CLAUDE.md template for coding standards (code style, tests, structure, logging)
-- `statusline-command.sh` — Claude Code statusline: context window + rate-limit progress bars
+- `statusline-command.sh` — Claude Code statusline: model, effort, context window + rate-limit progress bars
 
 ---
 
@@ -24,7 +24,7 @@ gemini-cli --system-instruction="$(curl -s https://raw.githubusercontent.com/imd
 `statusline-command.sh` displays colored progress bars in the Claude Code terminal UI:
 
 ```
-ctx [████████░░░░░░░░░░░░] 42%  5h [██░░░░░░░░] 18%  7d [█░░░░░░░░░] 9%
+Opus 5.5 · medium  |  ctx [████████░░░░░░░░░░░░] 42% 84k/200k  5h [██░░░░░░░░] 18%  7d [█░░░░░░░░░] 9%
 ```
 
 To activate it, add the following to `~/.claude/settings.json`:
@@ -38,6 +38,6 @@ To activate it, add the following to `~/.claude/settings.json`:
 }
 ```
 
-The script reads context window usage and rate limits (5h/7d) from the JSON piped by Claude Code and renders color-coded bars (green → yellow → red).
+The script reads the model name, effort level, context window usage and rate limits (5h/7d) from the JSON piped by Claude Code and renders color-coded bars (green → yellow → red).
 
 > **Note:** Rate-limit bars only appear for paid Claude.ai subscribers after the first API response.

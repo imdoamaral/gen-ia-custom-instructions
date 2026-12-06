@@ -1,5 +1,5 @@
 #!/bin/sh
-# Claude Code statusLine — context window + rate-limit progress bars
+# Claude Code statusLine — model, effort, context window + rate-limit progress bars
 #
 # TOKEN SOURCES (no "daily quota" field exists in the Claude Code JSON):
 #
@@ -73,6 +73,14 @@ total_in=$(echo "$input"    | jq -r '.context_window.total_input_tokens  // empt
 ctx_size=$(echo "$input"    | jq -r '.context_window.context_window_size // empty')
 five_pct=$(echo "$input"    | jq -r '.rate_limits.five_hour.used_percentage // empty')
 week_pct=$(echo "$input"    | jq -r '.rate_limits.seven_day.used_percentage // empty')
+model=$(echo "$input"       | jq -r '.model.display_name // empty')
+effort=$(echo "$input"      | jq -r '.effort.level // empty')
+
+# ── model + effort ────────────────────────────────────────────────────────────
+prefix=""
+[ -n "$model" ]  && prefix="\033[0;36m${model}\033[0m"
+[ -n "$effort" ] && prefix="${prefix} \033[2m·\033[0m \033[0;35m${effort}\033[0m"
+[ -n "$prefix" ] && printf "%b  \033[2m|\033[0m  " "$prefix"
 
 # ── context-window bar ────────────────────────────────────────────────────────
 if [ -n "$used_pct" ]; then
