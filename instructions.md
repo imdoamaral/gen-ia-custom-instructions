@@ -1,6 +1,6 @@
 # Custom Instructions for Generative AIs
 
-This file contains my custom instructions (Prompts) to standardize the behavior of Generative AI models across different environments - such as the Gemini CLI, Google AI Studio, Gemini App, and Anthropic Claude.
+This file contains my custom instructions (Prompts) to standardize the behavior of Generative AI models across different environments.
 
 ## Instructions:
 
